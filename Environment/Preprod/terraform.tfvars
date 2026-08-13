@@ -12,6 +12,10 @@ rgs ={
       name     = "rg_preprod2"
       location = "eastus2"
     }
+        rg4 = {
+      name     = "rg_preprod4"
+      location = "eastus2"
+    }
   }
 }  
 vnets = {
