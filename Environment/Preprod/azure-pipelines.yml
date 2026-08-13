@@ -1,0 +1,27 @@
+trigger:
+  branches:
+    include:
+      - copy
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- task: TerraformInstaller@1
+  displayName: Install Terraform
+  inputs:
+    terraformVersion: 'latest'
+
+- task: TerraformCLI@2
+  displayName: Terraform Init
+  inputs:
+    command: 'init'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/Preprod'
+
+- task: TerraformCLI@2
+  displayName: Terraform Plan
+  inputs:
+    command: 'plan'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/Environment/Preprod'
+    commandOptions: '-var-file="terraform.tfvars"'
